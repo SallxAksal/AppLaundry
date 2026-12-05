@@ -1,0 +1,1 @@
+Berikut adalah contoh program C sederhana untuk mengelola laundry. Program ini memungkinkan pengguna untuk menambahkan, melihat, dan menghitung total biaya laundry berdasarkan jenis layanan yang dipilih.```c
