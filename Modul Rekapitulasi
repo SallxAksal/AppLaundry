@@ -1,0 +1,28 @@
+PROCEDURE Rekapitulasi()
+
+Begin
+    jumlahDiskon <- 0
+    totalBerat <- 0
+    totalPendapatan <- 0
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        totalBerat <- totalBerat + data[i].berat
+
+        totalPendapatan <- totalPendapatan +
+                           data[i].totalBiaya
+
+        If data[i].berat > 5 MAKA
+            jumlahDiskon <- jumlahDiskon + 1
+        Endif
+
+    END FOR
+
+    TAMPILKAN "REKAPITULASI LAUNDRY"
+
+    TAMPILKAN jumlahTransaksi
+    TAMPILKAN totalBerat
+    TAMPILKAN jumlahDiskon
+    TAMPILKAN totalPendapatan
+
+END PROCEDURE

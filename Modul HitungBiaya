@@ -1,0 +1,16 @@
+FUNCTION CalculateCost(service, weight) -> real
+
+BEGIN
+    initialCost ← weight * ServiceRate(service)
+
+    IF weight > 5 THEN
+        diskon <- biayaAwal * 10 / 100
+    ELSE
+        diskon ← 0
+    END IF
+
+    totalBiaya <- biayaAwal - diskon
+
+    RETURN totalBiaya
+
+END FUNCTION

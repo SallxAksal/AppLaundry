@@ -1,0 +1,71 @@
+PROCEDURE InputTransaksi()
+
+Begin
+    If jumlahTransaksi >= MAX MAKA
+        Then TAMPILKAN "Kapasitas transaksi penuh!"
+        RETURN
+    Endif
+
+    REPEAT
+        INPUT baru.nama
+
+        If nama kosong ATAU mengandung "|" MAKA
+            Then TAMPILKAN "Nama tidak valid!"
+        Endif
+
+    WHILE nama kosong ATAU mengandung "|"
+
+    REPEAT
+        INPUT baru.telepon
+
+        If telepon kosong ATAU mengandung "|" MAKA
+            Then TAMPILKAN "Nomor telepon tidak valid!"
+        Endif
+
+    WHILE telepon kosong ATAU mengandung "|"
+
+    TAMPILKAN daftar jenis layanan
+
+    REPEAT
+        INPUT pilihan
+
+        If pilihan < 1 ATAU pilihan > 3 MAKA
+            TAMPILKAN "Pilihan harus 1, 2, atau 3"
+        Endif
+
+    WHILE pilihan < 1 ATAU pilihan > 3
+
+    REPEAT
+        INPUT berat
+
+        If berat <= 0 ATAU input tidak valid MAKA
+            TAMPILKAN "Berat harus lebih besar dari 0"
+        Endif
+
+    WHILE berat <= 0 ATAU input tidak valid
+
+    CreateID(TransaksiBaru.id)
+
+    baru.layanan <- pilihan
+    baru.berat <- berat
+
+    baru.totalBiaya <- HitungBiaya(pilihan, berat)
+
+    data[jumlahTransaksi] <- baru
+    jumlahTransaksi <- jumlahTransaksi + 1
+
+    SaveFile()
+
+    TAMPILKAN ID transaksi
+    TAMPILKAN nama pelanggan
+    TAMPILKAN nama layanan
+    TAMPILKAN berat cucian
+    TAMPILKAN total biaya
+
+    If berat > 5 MAKA
+        Then TAMPILKAN "Diskon 10%"
+    Else
+        TAMPILKAN "Tidak ada diskon"
+    Endif
+
+END PROCEDURE

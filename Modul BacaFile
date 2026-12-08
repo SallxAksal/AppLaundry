@@ -1,0 +1,34 @@
+PROCEDURE BacaFile()
+BEGIN
+    Read file "data_laundry.txt" dengan mode baca
+
+    If file tidak ditemukan MAKA
+        BUAT file "data_laundry.txt"
+        TUTUP file
+        RETURN
+    Endif
+
+    jumlahTransaksi <- 0
+
+    WHILE file belum mencapai akhir DO
+
+        Read satu baris dari file
+
+        SPLIT data berdasarkan karakter "|"
+
+        If seluruh data berhasil Read
+
+            Then If jumlahTransaksi < MAX 
+
+                Then SIMPAN data ke array Transaksi
+                    jumlahTransaksi <- jumlahTransaksi + 1
+
+            Endif
+
+        Endif
+
+    END WHILE
+
+    CLOSE file
+
+END PROCEDURE

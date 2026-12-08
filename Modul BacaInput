@@ -1,0 +1,7 @@
+PROCEDURE ReadInput(text, size)
+
+BEGIN
+    READ text
+    REMOVE newline character from text
+
+END PROCEDURE

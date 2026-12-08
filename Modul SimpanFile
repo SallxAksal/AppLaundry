@@ -1,0 +1,29 @@
+PROCEDURE SimpanFile()
+
+Begin
+    OPEN file "data_laundry.txt" in write mode
+
+    If file gagal dibuka Do
+        Then TAMPILKAN "Gagal menyimpan data!"
+        RETURN
+    Endif
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        WRITE data[i].id
+        WRITE "|"
+        WRITE data[i].nama
+        WRITE "|"
+        WRITE data[i].telepon
+        WRITE "|"
+        WRITE data[i].layanan
+        WRITE "|"
+        WRITE data[i].berat
+        WRITE "|"
+        WRITE data[i].totalBiaya
+
+    END FOR
+
+    CLOSE file
+
+END PROCEDURE

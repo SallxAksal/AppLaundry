@@ -1,0 +1,14 @@
+TYPE Transaksi :
+    RECORD
+        id          : string
+        nama        : string
+        telepon     : string
+        layanan     : integer
+        berat       : real
+        totalBiaya  : real
+    END RECORD
+
+GLOBAL DECLARE
+    MAX : integer <- 1000
+    data : ARRAY[0..MAX-1] OF Transaksi
+    jumlahTransaksi : integer <- 0

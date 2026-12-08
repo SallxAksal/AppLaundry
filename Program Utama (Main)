@@ -1,0 +1,42 @@
+PROGRAM LaundryManagementSystem
+
+DECLARE
+    choice : integer
+    input : string
+    remainder : character
+
+BEGIN
+    ReadFile()
+
+    REPEAT
+        TAMPILKAN "LAUNDRY MANAGEMENT SYSTEM"
+        TAMPILKAN "1. Input Transaksi"
+        TAMPILKAN "2. Cetak Data Laundry"
+        TAMPILKAN "0. Keluar Program"
+
+        REPEAT
+            INPUT input
+
+            If input tidak valid Do
+                Then choice ← -1
+                     DISPLAY "Menu tidak tersedia!"
+            Else
+                pilihan <- nilai input
+            endif
+
+        WHILE pilihan < 0
+
+        If pilihan = 1
+            Then InputTransaction()
+        Else if pilihan = 2
+            then TampilData()
+        Else if pilihan = 0
+            then TAMPILKAN "Data tersimpan. Program selesai."
+        Else
+            TAMPILKAN "Data tersimpan. Program selesai."
+            endif
+        endif
+
+    UNTIL pilihan = 0
+
+END PROGRAM

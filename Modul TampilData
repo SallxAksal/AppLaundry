@@ -1,0 +1,64 @@
+PROCEDURE TampilData()
+
+Begin
+    If jumlahTransaksi = 0 MAKA
+        Then TAMPILKAN "Belum ada data transaksi"
+        RETURN
+    Endif
+
+    TAMPILKAN "1. Tampilkan seluruh transaksi"
+    TAMPILKAN "2. Berdasarkan jenis layanan"
+
+    REPEAT
+        INPUT pilihan
+
+        If pilihan < 1 ATAU pilihan > 2 Do
+            Then TAMPILKAN "Pilihan tidak valid!"
+        Endif
+
+    WHILE pilihan < 1 ATAU pilihan > 2
+
+    If pilihan = 2 Do
+
+        Then daftar layanan
+
+        REPEAT
+            INPUT layananFilter
+
+            If layananFilter < 1 ATAU layananFilter > 3 MAKA
+                Then TAMPILKAN "Pilihan tidak valid!"
+            Endif
+
+        WHILE layananFilter < 1 ATAU layananFilter > 3
+
+    Endif
+
+    ditemukan <- FALSE
+
+    TAMPILKAN HEADER TABEL TRANSAKSI
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        JIKA pilihan = 1 ATAU
+           data[i].layanan = layananFilter MAKA
+
+            TAMPILKAN data[i].id
+            TAMPILKAN data[i].nama
+            TAMPILKAN data[i].telepon
+            TAMPILKAN NamaLayanan(data[i].layanan)
+            TAMPILKAN data[i].berat
+            TAMPILKAN data[i].totalBiaya
+
+            ditemukan <- TRUE
+
+        Endif
+
+    END FOR
+
+    If ditemukan = FALSE MAKA
+        Then TAMPILKAN "Tidak ada transaksi"
+    Endif
+
+    Call Rekapitulasi()
+
+END PROCEDURE

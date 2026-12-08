@@ -1,0 +1,20 @@
+FUNCTION ServiceName(service) -> string
+
+BEGIN
+    SWITCH service OF
+        CASE 1:
+            NamaLayanan ← "Cuci Kering"
+
+        CASE 2:
+            NamaLayanan ← "Cuci Setrika"
+
+        CASE 3:
+            NamaLayanan ← "Express"
+
+        DEFAULT:
+            NamaLayanan ← "Tidak diketahui"
+    END SWITCH
+
+    RETURN NamaLayanan
+
+END FUNCTION
