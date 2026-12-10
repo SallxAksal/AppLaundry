@@ -10,7 +10,7 @@ int main() {
 
     do {
         printf("\n================================\n");
-        printf("     LAUNDRY ARGA MANAGEMENT SYSTEM\n");
+        printf(" LAUNDRY ARGA MANAGEMENT SYSTEM\n");
         printf("================================\n");
         printf("1. Input Transaksi\n");
         printf("2. Cetak Data Laundry\n");
