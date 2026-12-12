@@ -1,0 +1,72 @@
+PROCEDURE UbahStatus()
+
+DEKLARASI
+    i : integer
+    pilihan : integer
+    ditemukan : boolean
+    idCari : string
+
+Begin
+    If jumlahTransaksi = 0 MAKA
+        TAMPILKAN "Belum ada transaksi!"
+        RETURN
+    Endif
+
+    ditemukan <- FALSE
+
+    INPUT idCari
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        If data[i].id = idCari MAKA
+
+            ditemukan <- TRUE
+
+            TAMPILKAN "Data Transaksi Ditemukan"
+            TAMPILKAN data[i].id
+            TAMPILKAN data[i].nama
+
+            TAMPILKAN "Status Saat Ini"
+
+            PILIH data[i].status
+                Case 1:
+                    TAMPILKAN "Menunggu"
+                Case 2:
+                    TAMPILKAN "Sedang Dicuci"
+                Case 3:
+                    TAMPILKAN "Siap Diambil"
+                Case 4:
+                    TAMPILKAN "Sudah Diambil"
+            End Select
+
+            TAMPILKAN "1. Menunggu"
+            TAMPILKAN "2. Sedang Dicuci"
+            TAMPILKAN "3. Siap Diambil"
+            TAMPILKAN "4. Sudah Diambil"
+
+            Repeat
+                INPUT pilihan
+
+                If pilihan < 1 ATAU pilihan > 4 MAKA
+                    TAMPILKAN "Pilihan tidak valid!"
+                endif
+
+            Until pilihan < 1 ATAU pilihan > 4
+
+            data[i].status <- pilihan
+
+            Call SimpanFile()
+
+            TAMPILKAN "Status berhasil diperbarui!"
+
+            Exit for
+
+        endif
+
+    END FOR
+
+    If ditemukan = FALSE MAKA
+        TAMPILKAN "Transaksi tidak ditemukan!"
+    endif
+
+END PROCEDURE

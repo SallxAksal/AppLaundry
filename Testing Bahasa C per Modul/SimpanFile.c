@@ -16,7 +16,7 @@ struct Transaksi {
 struct Transaksi data[MAX] = {
     {"TR001", "Abyan Muhammad Dhiya", "087723313665", 1, 3.5, 17500},
     {"TR002", "Akzal Triansyah Damusti", "081223575977", 2, 4.0, 28000},
-    {"TR003", "Arga Aditia Ramdhani", "081210910505", 3, 5.10, 42000}
+    {"TR003", "Arga Aditia Ramdani", "081210910505", 3, 5.10, 42000}
 };
 
 int jumlahTransaksi = 3;
