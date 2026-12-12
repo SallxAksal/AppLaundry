@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 
 // Fungsi untuk menentukan tarif layanan
@@ -5,9 +6,11 @@ float ServiceRate(int service) {
     if (service == 1) {
         return 5000;
     } else if (service == 2) {
-        return 8000;
-    } else {
+        return 7000;
+    } else if (service == 3) {
         return 10000;
+    } else {
+        return 0;
     }
 }
 
@@ -37,6 +40,11 @@ int main() {
 
     printf("Masukkan berat barang (kg): ");
     scanf("%f", &weight);
+
+    if (ServiceRate(service) == 0 || weight <= 0) {
+        printf("Input tidak valid!\n");
+        return 1;
+    }
 
     totalBiaya = CalculateCost(service, weight);
 

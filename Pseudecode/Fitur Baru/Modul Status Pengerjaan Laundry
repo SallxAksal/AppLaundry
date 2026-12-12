@@ -1,16 +1,17 @@
 PROCEDURE UbahStatus()
 
 DEKLARASI
-    i : integer
-    pilihan : integer
-    ditemukan : boolean
-    idCari : string
+    i          : integer
+    pilihan    : integer
+    ditemukan  : boolean
+    idCari     : string
+    berhasil   : boolean
 
-Begin
-    If jumlahTransaksi = 0 MAKA
+BEGIN
+    IF jumlahTransaksi = 0 THEN
         TAMPILKAN "Belum ada transaksi!"
         RETURN
-    Endif
+    ENDIF
 
     ditemukan <- FALSE
 
@@ -18,55 +19,60 @@ Begin
 
     FOR i <- 0 TO jumlahTransaksi - 1 DO
 
-        If data[i].id = idCari MAKA
+        IF data[i].id = idCari THEN
 
             ditemukan <- TRUE
 
-            TAMPILKAN "Data Transaksi Ditemukan"
+            TAMPILKAN "DATA TRANSAKSI DITEMUKAN"
             TAMPILKAN data[i].id
             TAMPILKAN data[i].nama
 
             TAMPILKAN "Status Saat Ini"
 
-            PILIH data[i].status
-                Case 1:
+            SWITCH data[i].status OF
+                CASE 1:
                     TAMPILKAN "Menunggu"
-                Case 2:
+                CASE 2:
                     TAMPILKAN "Sedang Dicuci"
-                Case 3:
+                CASE 3:
                     TAMPILKAN "Siap Diambil"
-                Case 4:
+                CASE 4:
                     TAMPILKAN "Sudah Diambil"
-            End Select
+            END SWITCH
 
+            TAMPILKAN "Pilih Status Baru:"
             TAMPILKAN "1. Menunggu"
             TAMPILKAN "2. Sedang Dicuci"
             TAMPILKAN "3. Siap Diambil"
             TAMPILKAN "4. Sudah Diambil"
 
-            Repeat
+            REPEAT
                 INPUT pilihan
 
-                If pilihan < 1 ATAU pilihan > 4 MAKA
+                IF pilihan < 1 OR pilihan > 4 THEN
                     TAMPILKAN "Pilihan tidak valid!"
-                endif
+                ENDIF
 
-            Until pilihan < 1 ATAU pilihan > 4
+            UNTIL pilihan >= 1 AND pilihan <= 4
 
             data[i].status <- pilihan
 
-            Call SimpanFile()
+            berhasil <- SimpanFile()
 
-            TAMPILKAN "Status berhasil diperbarui!"
+            IF berhasil = TRUE THEN
+                TAMPILKAN "Status berhasil diperbarui!"
+            ELSE
+                TAMPILKAN "Gagal menyimpan perubahan!"
+            ENDIF
 
-            Exit for
+            BREAK
 
-        endif
+        ENDIF
 
     END FOR
 
-    If ditemukan = FALSE MAKA
+    IF ditemukan = FALSE THEN
         TAMPILKAN "Transaksi tidak ditemukan!"
-    endif
+    ENDIF
 
 END PROCEDURE

@@ -1,9 +1,20 @@
 PROCEDURE Rekapitulasi()
 
-Begin
+DEKLARASI
+    i               : integer
+    jumlahDiskon    : integer
+    totalBerat      : real
+    totalPendapatan : real
+
+BEGIN
     jumlahDiskon <- 0
     totalBerat <- 0
     totalPendapatan <- 0
+
+    IF jumlahTransaksi = 0 THEN
+        TAMPILKAN "Belum ada data transaksi!"
+        RETURN
+    ENDIF
 
     FOR i <- 0 TO jumlahTransaksi - 1 DO
 
@@ -12,17 +23,19 @@ Begin
         totalPendapatan <- totalPendapatan +
                            data[i].totalBiaya
 
-        If data[i].berat > 5 MAKA
+        IF data[i].berat > 5 THEN
             jumlahDiskon <- jumlahDiskon + 1
-        Endif
+        ENDIF
 
     END FOR
 
-    TAMPILKAN "REKAPITULASI LAUNDRY"
-
-    TAMPILKAN jumlahTransaksi
-    TAMPILKAN totalBerat
-    TAMPILKAN jumlahDiskon
-    TAMPILKAN totalPendapatan
+    TAMPILKAN "================================"
+    TAMPILKAN "     REKAPITULASI LAUNDRY"
+    TAMPILKAN "================================"
+    TAMPILKAN "Jumlah Transaksi  : ", jumlahTransaksi
+    TAMPILKAN "Total Berat       : ", totalBerat, " kg"
+    TAMPILKAN "Jumlah Diskon     : ", jumlahDiskon
+    TAMPILKAN "Total Pendapatan  : Rp", totalPendapatan
+    TAMPILKAN "================================"
 
 END PROCEDURE

@@ -26,12 +26,16 @@ const char* ServiceName(int service) {
     return NamaLayanan;
 }
 
-// Program pengujian mandiri
+// Program pengujian
 int main() {
     int service;
 
     printf("Masukkan kode layanan (1-3): ");
-    scanf("%d", &service);
+
+    if (scanf("%d", &service) != 1) {
+        printf("Input harus berupa angka!\n");
+        return 1;
+    }
 
     printf("Nama Layanan: %s\n", ServiceName(service));
 

@@ -1,7 +1,12 @@
 PROCEDURE ReadInput(text, size)
 
+DEKLARASI
+    text : string
+    size : integer
+
 BEGIN
-    READ text
-    REMOVE newline character from text
+    READ text dengan batas maksimal size - 1 karakter
+
+    HAPUS karakter newline (\n) dari akhir text
 
 END PROCEDURE

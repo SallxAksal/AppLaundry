@@ -1,42 +1,79 @@
+
 PROGRAM LaundryManagementSystem
 
-DECLARE
+DEKLARASI
     choice : integer
     input : string
     remainder : character
 
+DESKRIPSI
+
 BEGIN
-    ReadFile()
+    BacaFile()
 
     REPEAT
-        TAMPILKAN "LAUNDRY MANAGEMENT SYSTEM"
+
+        TAMPILKAN "========================================"
+        TAMPILKAN "       LAUNDRY ARGA MANAGEMENT"
+        TAMPILKAN "========================================"
         TAMPILKAN "1. Input Transaksi"
-        TAMPILKAN "2. Cetak Data Laundry"
+        TAMPILKAN "2. Tampil Data Laundry"
+        TAMPILKAN "3. Cari Transaksi"
+        TAMPILKAN "4. Edit Transaksi"
+        TAMPILKAN "5. Hapus Transaksi"
+        TAMPILKAN "6. Ubah Status Pengerjaan"
+        TAMPILKAN "7. Pembayaran"
+        TAMPILKAN "8. Cetak Struk"
+        TAMPILKAN "9. Rekapitulasi Pendapatan"
         TAMPILKAN "0. Keluar Program"
+        TAMPILKAN "========================================"
 
         REPEAT
+            TAMPILKAN "Pilih Menu: "
             INPUT input
 
-            If input tidak valid Do
-                Then choice ← -1
-                     DISPLAY "Menu tidak tersedia!"
-            Else
-                pilihan <- nilai input
-            endif
+            IF input tidak valid THEN
+                choice <- -1
+                TAMPILKAN "Menu tidak tersedia!"
+            ELSE
+                choice <- nilai input
+            ENDIF
 
-        WHILE pilihan < 0
+        UNTIL choice >= 0 DAN choice <= 9
 
-        If pilihan = 1
-            Then InputTransaction()
-        Else if pilihan = 2
-            then TampilData()
-        Else if pilihan = 0
-            then TAMPILKAN "Data tersimpan. Program selesai."
-        Else
+        IF choice = 1 THEN
+            InputTransaksi()
+
+        ELSE IF choice = 2 THEN
+            TampilData()
+
+        ELSE IF choice = 3 THEN
+            CariTransaksi()
+
+        ELSE IF choice = 4 THEN
+            EditTransaksi()
+
+        ELSE IF choice = 5 THEN
+            HapusTransaksi()
+
+        ELSE IF choice = 6 THEN
+            UbahStatus()
+
+        ELSE IF choice = 7 THEN
+            Pembayaran()
+
+        ELSE IF choice = 8 THEN
+            CetakStruk()
+
+        ELSE IF choice = 9 THEN
+            Rekapitulasi()
+
+        ELSE IF choice = 0 THEN
+            SimpanFile()
             TAMPILKAN "Data tersimpan. Program selesai."
-            endif
-        endif
 
-    UNTIL pilihan = 0
+        ENDIF
+
+    UNTIL choice = 0
 
 END PROGRAM

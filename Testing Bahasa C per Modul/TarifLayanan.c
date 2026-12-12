@@ -30,7 +30,11 @@ int main() {
     printf("Masukkan jenis layanan (1-3): ");
     scanf("%d", &service);
 
-    printf("Tarif layanan: Rp%d\n", ServiceRate(service));
+    if (ServiceRate(service) == 0) {
+        printf("Pilihan layanan tidak valid!\n");
+    } else {
+        printf("Tarif layanan: Rp%d\n", ServiceRate(service));
+    }
 
     return 0;
 }

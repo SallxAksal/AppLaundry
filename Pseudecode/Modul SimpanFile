@@ -1,12 +1,21 @@
+
 PROCEDURE SimpanFile()
 
-Begin
-    OPEN file "data_laundry.txt" in write mode
+DEKLARASI
+    file : FILE
+    i : integer
 
-    If file gagal dibuka Do
-        Then TAMPILKAN "Gagal menyimpan data!"
-        RETURN
-    Endif
+DESKRIPSI
+
+BEGIN
+    OPEN file "data_laundry.txt" dengan mode write
+
+    IF file gagal dibuka THEN
+        TAMPILKAN "Gagal membuka file penyimpanan!"
+        RETURN 0
+    ENDIF
+
+    TAMPILKAN "=== PROSES PENYIMPANAN DATA ==="
 
     FOR i <- 0 TO jumlahTransaksi - 1 DO
 
@@ -21,9 +30,18 @@ Begin
         WRITE data[i].berat
         WRITE "|"
         WRITE data[i].totalBiaya
+        WRITE "|"
+        WRITE data[i].status
+        WRITE "|"
+        WRITE data[i].statusPembayaran
+        WRITE NEWLINE
 
     END FOR
 
     CLOSE file
+
+    TAMPILKAN "Data berhasil disimpan ke data_laundry.txt"
+
+    RETURN 1
 
 END PROCEDURE

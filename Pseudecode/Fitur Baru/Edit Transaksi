@@ -1,0 +1,130 @@
+PROCEDURE EditTransaksi()
+
+DEKLARASI
+    i           : integer
+    pilihan     : integer
+    ditemukan   : boolean
+    idCari      : string
+    namaBaru    : string
+    teleponBaru : string
+    layananBaru : integer
+    beratBaru   : real
+    berhasil    : boolean
+
+BEGIN
+    IF jumlahTransaksi = 0 THEN
+        TAMPILKAN "Belum ada data transaksi!"
+        RETURN
+    ENDIF
+
+    ditemukan <- FALSE
+
+    INPUT idCari
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        IF data[i].id = idCari THEN
+
+            ditemukan <- TRUE
+
+            TAMPILKAN "DATA TRANSAKSI DITEMUKAN"
+            TAMPILKAN data[i]
+
+            TAMPILKAN "Pilih data yang ingin diubah:"
+            TAMPILKAN "1. Nama Pelanggan"
+            TAMPILKAN "2. Nomor Telepon"
+            TAMPILKAN "3. Jenis Layanan"
+            TAMPILKAN "4. Berat Laundry"
+
+            REPEAT
+                INPUT pilihan
+
+                IF pilihan < 1 OR pilihan > 4 THEN
+                    TAMPILKAN "Pilihan tidak tersedia!"
+                ENDIF
+
+            UNTIL pilihan >= 1 AND pilihan <= 4
+
+            IF pilihan = 1 THEN
+
+                REPEAT
+                    INPUT namaBaru
+
+                    IF namaBaru kosong OR mengandung "|" THEN
+                        TAMPILKAN "Nama tidak valid!"
+                    ENDIF
+
+                UNTIL namaBaru tidak kosong
+                      AND tidak mengandung "|"
+
+                data[i].nama <- namaBaru
+
+            ELSE IF pilihan = 2 THEN
+
+                REPEAT
+                    INPUT teleponBaru
+
+                    IF teleponBaru kosong
+                       OR mengandung "|" THEN
+                        TAMPILKAN "Nomor telepon tidak valid!"
+                    ENDIF
+
+                UNTIL teleponBaru tidak kosong
+                      AND tidak mengandung "|"
+
+                data[i].telepon <- teleponBaru
+
+            ELSE IF pilihan = 3 THEN
+
+                REPEAT
+                    INPUT layananBaru
+
+                    IF layananBaru < 1
+                       OR layananBaru > 3 THEN
+                        TAMPILKAN "Jenis layanan tidak valid!"
+                    ENDIF
+
+                UNTIL layananBaru >= 1
+                      AND layananBaru <= 3
+
+                data[i].layanan <- layananBaru
+
+            ELSE IF pilihan = 4 THEN
+
+                REPEAT
+                    INPUT beratBaru
+
+                    IF beratBaru <= 0 THEN
+                        TAMPILKAN "Berat laundry tidak valid!"
+                    ENDIF
+
+                UNTIL beratBaru > 0
+
+                data[i].berat <- beratBaru
+
+            ENDIF
+
+            data[i].totalBiaya <- HitungBiaya(
+                data[i].layanan,
+                data[i].berat
+            )
+
+            berhasil <- SimpanFile()
+
+            IF berhasil = TRUE THEN
+                TAMPILKAN "Data transaksi berhasil diubah!"
+            ELSE
+                TAMPILKAN "Gagal menyimpan perubahan!"
+            ENDIF
+
+            BREAK
+
+        ENDIF
+
+    ENDFOR
+
+    IF ditemukan = FALSE THEN
+        TAMPILKAN "Transaksi tidak ditemukan!"
+    ENDIF
+
+END PROCEDURE

@@ -1,71 +1,95 @@
+
 PROCEDURE InputTransaksi()
 
-Begin
-    If jumlahTransaksi >= MAX MAKA
-        Then TAMPILKAN "Kapasitas transaksi penuh!"
+DEKLARASI
+    baru : Transaksi
+    pilihan : integer
+    berat : float
+    berhasil : boolean
+
+DESKRIPSI
+
+BEGIN
+    IF jumlahTransaksi >= MAX THEN
+        TAMPILKAN "Kapasitas transaksi penuh!"
         RETURN
-    Endif
+    ENDIF
 
     REPEAT
         INPUT baru.nama
 
-        If nama kosong ATAU mengandung "|" MAKA
-            Then TAMPILKAN "Nama tidak valid!"
-        Endif
+        IF baru.nama kosong ATAU mengandung "|" THEN
+            TAMPILKAN "Nama tidak valid!"
+        ENDIF
 
-    WHILE nama kosong ATAU mengandung "|"
+    UNTIL baru.nama tidak kosong DAN tidak mengandung "|"
 
     REPEAT
         INPUT baru.telepon
 
-        If telepon kosong ATAU mengandung "|" MAKA
-            Then TAMPILKAN "Nomor telepon tidak valid!"
-        Endif
+        IF baru.telepon kosong ATAU mengandung "|" THEN
+            TAMPILKAN "Nomor telepon tidak valid!"
+        ENDIF
 
-    WHILE telepon kosong ATAU mengandung "|"
+    UNTIL baru.telepon tidak kosong DAN tidak mengandung "|"
 
-    TAMPILKAN daftar jenis layanan
+    TAMPILKAN "1. Cuci Kering - Rp5.000/kg"
+    TAMPILKAN "2. Cuci Setrika - Rp7.000/kg"
+    TAMPILKAN "3. Express - Rp10.000/kg"
 
     REPEAT
         INPUT pilihan
 
-        If pilihan < 1 ATAU pilihan > 3 MAKA
-            TAMPILKAN "Pilihan harus 1, 2, atau 3"
-        Endif
+        IF pilihan < 1 ATAU pilihan > 3 THEN
+            TAMPILKAN "Pilihan harus 1, 2, atau 3!"
+        ENDIF
 
-    WHILE pilihan < 1 ATAU pilihan > 3
+    UNTIL pilihan >= 1 DAN pilihan <= 3
 
     REPEAT
         INPUT berat
 
-        If berat <= 0 ATAU input tidak valid MAKA
-            TAMPILKAN "Berat harus lebih besar dari 0"
-        Endif
+        IF berat <= 0 ATAU input tidak valid THEN
+            TAMPILKAN "Berat harus lebih besar dari 0!"
+        ENDIF
 
-    WHILE berat <= 0 ATAU input tidak valid
+    UNTIL berat > 0 DAN input valid
 
-    CreateID(TransaksiBaru.id)
+    BuatID(baru.id)
 
     baru.layanan <- pilihan
     baru.berat <- berat
 
     baru.totalBiaya <- HitungBiaya(pilihan, berat)
 
+    baru.status <- 1
+    baru.statusPembayaran <- 0
+
     data[jumlahTransaksi] <- baru
     jumlahTransaksi <- jumlahTransaksi + 1
 
-    SaveFile()
+    berhasil <- SimpanFile()
 
-    TAMPILKAN ID transaksi
-    TAMPILKAN nama pelanggan
-    TAMPILKAN nama layanan
-    TAMPILKAN berat cucian
-    TAMPILKAN total biaya
+    IF berhasil = FALSE THEN
+        jumlahTransaksi <- jumlahTransaksi - 1
+        TAMPILKAN "Transaksi gagal disimpan!"
+        RETURN
+    ENDIF
 
-    If berat > 5 MAKA
-        Then TAMPILKAN "Diskon 10%"
-    Else
+    TAMPILKAN "=== TRANSAKSI BERHASIL ==="
+    TAMPILKAN "ID Transaksi : ", baru.id
+    TAMPILKAN "Nama         : ", baru.nama
+    TAMPILKAN "Layanan      : ", NamaLayanan(pilihan)
+    TAMPILKAN "Berat        : ", berat, " kg"
+    TAMPILKAN "Total Biaya  : Rp", baru.totalBiaya
+
+    IF berat > 5 THEN
+        TAMPILKAN "Diskon 10%"
+    ELSE
         TAMPILKAN "Tidak ada diskon"
-    Endif
+    ENDIF
+
+    TAMPILKAN "Status       : Menunggu"
+    TAMPILKAN "Pembayaran   : Belum Lunas"
 
 END PROCEDURE

@@ -1,11 +1,13 @@
 TYPE Transaksi :
     RECORD
-        id          : string
-        nama        : string
-        telepon     : string
-        layanan     : integer
-        berat       : real
-        totalBiaya  : real
+        id                  : string
+        nama                : string
+        telepon             : string
+        layanan             : integer
+        berat               : real
+        totalBiaya          : real
+        status              : integer
+        statusPembayaran    : integer
     END RECORD
 
 GLOBAL DECLARE

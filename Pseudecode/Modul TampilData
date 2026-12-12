@@ -1,10 +1,16 @@
 PROCEDURE TampilData()
 
-Begin
-    If jumlahTransaksi = 0 MAKA
-        Then TAMPILKAN "Belum ada data transaksi"
+DEKLARASI
+    i : integer
+    pilihan : integer
+    layananFilter : integer
+    ditemukan : boolean
+
+BEGIN
+    IF jumlahTransaksi = 0 THEN
+        TAMPILKAN "Belum ada data transaksi!"
         RETURN
-    Endif
+    ENDIF
 
     TAMPILKAN "1. Tampilkan seluruh transaksi"
     TAMPILKAN "2. Berdasarkan jenis layanan"
@@ -12,26 +18,26 @@ Begin
     REPEAT
         INPUT pilihan
 
-        If pilihan < 1 ATAU pilihan > 2 Do
-            Then TAMPILKAN "Pilihan tidak valid!"
-        Endif
+        IF pilihan < 1 OR pilihan > 2 THEN
+            TAMPILKAN "Pilihan tidak valid!"
+        ENDIF
 
-    WHILE pilihan < 1 ATAU pilihan > 2
+    UNTIL pilihan >= 1 AND pilihan <= 2
 
-    If pilihan = 2 Do
-
-        Then daftar layanan
+    IF pilihan = 2 THEN
+        TAMPILKAN "1. Cuci Kering"
+        TAMPILKAN "2. Cuci Setrika"
+        TAMPILKAN "3. Express"
 
         REPEAT
             INPUT layananFilter
 
-            If layananFilter < 1 ATAU layananFilter > 3 MAKA
-                Then TAMPILKAN "Pilihan tidak valid!"
-            Endif
+            IF layananFilter < 1 OR layananFilter > 3 THEN
+                TAMPILKAN "Pilihan tidak valid!"
+            ENDIF
 
-        WHILE layananFilter < 1 ATAU layananFilter > 3
-
-    Endif
+        UNTIL layananFilter >= 1 AND layananFilter <= 3
+    ENDIF
 
     ditemukan <- FALSE
 
@@ -39,8 +45,7 @@ Begin
 
     FOR i <- 0 TO jumlahTransaksi - 1 DO
 
-        JIKA pilihan = 1 ATAU
-           data[i].layanan = layananFilter MAKA
+        IF pilihan = 1 OR data[i].layanan = layananFilter THEN
 
             TAMPILKAN data[i].id
             TAMPILKAN data[i].nama
@@ -51,14 +56,14 @@ Begin
 
             ditemukan <- TRUE
 
-        Endif
+        ENDIF
 
     END FOR
 
-    If ditemukan = FALSE MAKA
-        Then TAMPILKAN "Tidak ada transaksi"
-    Endif
+    IF ditemukan = FALSE THEN
+        TAMPILKAN "Tidak ada transaksi untuk layanan tersebut!"
+    ENDIF
 
-    Call Rekapitulasi()
+    Rekapitulasi()
 
 END PROCEDURE

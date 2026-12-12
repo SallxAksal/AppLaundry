@@ -1,8 +1,9 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX 999
+#define MAX 1000
 
 typedef struct {
     char id[8];
@@ -19,17 +20,24 @@ void BuatID(char id[]) {
     int i;
 
     for (i = 0; i < jumlahTransaksi; i++) {
-        nomor = atoi(data[i].id + 1);
+        if (data[i].id[0] == 'L') {
+            nomor = atoi(data[i].id + 1);
 
-        if (nomor > terbesar) {
-            terbesar = nomor;
+            if (nomor > terbesar) {
+                terbesar = nomor;
+            }
         }
+    }
+
+    if (terbesar >= 999) {
+        strcpy(id, "PENUH");
+        return;
     }
 
     sprintf(id, "L%03d", terbesar + 1);
 }
 
-/* Program Utama */
+/* Program pengujian mandiri */
 int main() {
     char idBaru[8];
 

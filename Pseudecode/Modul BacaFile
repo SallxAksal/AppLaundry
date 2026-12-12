@@ -1,34 +1,69 @@
-PROCEDURE BacaFile()
-BEGIN
-    Read file "data_laundry.txt" dengan mode baca
 
-    If file tidak ditemukan MAKA
-        BUAT file "data_laundry.txt"
-        TUTUP file
+PROCEDURE BacaFile()
+
+DEKLARASI
+    file : FILE
+    baris : string
+    t : Transaksi
+    hasil : integer
+
+DESKRIPSI
+
+BEGIN
+    BUKA file "data_laundry.txt" dengan mode baca
+
+    IF file = NULL THEN
+        TAMPILKAN "File data_laundry.txt belum tersedia!"
         RETURN
-    Endif
+    ENDIF
 
     jumlahTransaksi <- 0
 
-    WHILE file belum mencapai akhir DO
+    WHILE belum mencapai akhir file DO
 
-        Read satu baris dari file
+        BACA satu baris dari file
 
-        SPLIT data berdasarkan karakter "|"
+        BACA data berdasarkan pemisah "|", yaitu:
+            t.id
+            t.nama
+            t.telepon
+            t.layanan
+            t.berat
+            t.totalBiaya
+            t.status
+            t.statusPembayaran
 
-        If seluruh data berhasil Read
+        IF seluruh 8 data berhasil dibaca THEN
 
-            Then If jumlahTransaksi < MAX 
+            IF t.id tidak kosong DAN
+               t.nama tidak kosong DAN
+               t.telepon tidak kosong DAN
+               t.layanan >= 1 DAN t.layanan <= 3 DAN
+               t.berat > 0 DAN
+               t.totalBiaya >= 0 DAN
+               t.status >= 1 DAN t.status <= 4 DAN
+               t.statusPembayaran = 0 ATAU 1 THEN
 
-                Then SIMPAN data ke array Transaksi
+                IF jumlahTransaksi < MAX THEN
+                    data[jumlahTransaksi] <- t
                     jumlahTransaksi <- jumlahTransaksi + 1
+                ELSE
+                    TAMPILKAN "Kapasitas transaksi penuh!"
+                    BREAK
+                ENDIF
 
-            Endif
+            ELSE
+                TAMPILKAN "Format data tidak valid!"
+            ENDIF
 
-        Endif
+        ELSE
+            TAMPILKAN "Format data tidak valid!"
+        ENDIF
 
-    END WHILE
+    ENDWHILE
 
-    CLOSE file
+    TUTUP file
+
+    TAMPILKAN "Jumlah data berhasil dibaca: ", jumlahTransaksi
 
 END PROCEDURE

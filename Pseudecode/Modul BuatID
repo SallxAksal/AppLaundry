@@ -1,15 +1,20 @@
 PROCEDURE BuatID(id)
 
+DEKLARASI
+    i : integer
+    terbesar : integer
+    nomor : integer
+
 BEGIN
     terbesar <- 0
 
     FOR i <- 0 TO jumlahTransaksi - 1 DO
 
-        nomor <- angka dari ID transaksi data[i]
+        nomor <- ambil angka dari data[i].id
 
-       If nomor > terbesar MAKA
+        IF nomor > terbesar THEN
             terbesar <- nomor
-        Endif
+        ENDIF
 
     END FOR
 

@@ -3,24 +3,30 @@
 
 #define MAX 1000
 
-// Struktur data transaksi
-struct Transaksi {
+/* Struktur Data Transaksi */
+typedef struct {
     char id[10];
-    char nama[50];
+    char nama[100];
     char telepon[20];
     int layanan;
     float berat;
     float totalBiaya;
-};
+    int status;
+    int statusPembayaran;
+} Transaksi;
 
-// Variabel global
-struct Transaksi data[MAX];
+/* Variabel Global */
+Transaksi data[MAX];
 int jumlahTransaksi = 0;
 
-int main() {
-    printf("STRUKTUR DATA LAUNDRY\n");
-    printf("Kapasitas transaksi: %d\n", MAX);
-    printf("Jumlah transaksi: %d\n", jumlahTransaksi);
+/* Program Utama untuk Pengujian */
+int main(void) {
+
+    printf("===== STRUKTUR DATA LAUNDRY =====\n");
+    printf("Kapasitas Transaksi : %d\n", MAX);
+    printf("Jumlah Transaksi    : %d\n", jumlahTransaksi);
+
+    printf("\nStruktur data berhasil dibuat!\n");
 
     return 0;
 }

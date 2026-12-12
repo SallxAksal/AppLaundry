@@ -1,0 +1,66 @@
+PROCEDURE CetakStruk()
+
+DEKLARASI
+    i         : integer
+    ditemukan : boolean
+    idCari    : string
+
+BEGIN
+    IF jumlahTransaksi = 0 THEN
+        TAMPILKAN "Belum ada data transaksi!"
+        RETURN
+    ENDIF
+
+    ditemukan <- FALSE
+
+    INPUT idCari
+
+    FOR i <- 0 TO jumlahTransaksi - 1 DO
+
+        IF data[i].id = idCari THEN
+
+            ditemukan <- TRUE
+
+            TAMPILKAN "================================"
+            TAMPILKAN "       LAUNDRY ARGA"
+            TAMPILKAN "================================"
+            TAMPILKAN "ID Transaksi : ", data[i].id
+            TAMPILKAN "Nama         : ", data[i].nama
+            TAMPILKAN "Telepon      : ", data[i].telepon
+            TAMPILKAN "Layanan      : ", NamaLayanan(data[i].layanan)
+            TAMPILKAN "Berat        : ", data[i].berat, " kg"
+            TAMPILKAN "--------------------------------"
+            TAMPILKAN "Total Biaya  : Rp", data[i].totalBiaya
+
+            IF data[i].status = 1 THEN
+                TAMPILKAN "Status       : Menunggu"
+            ELSE IF data[i].status = 2 THEN
+                TAMPILKAN "Status       : Sedang Dicuci"
+            ELSE IF data[i].status = 3 THEN
+                TAMPILKAN "Status       : Siap Diambil"
+            ELSE IF data[i].status = 4 THEN
+                TAMPILKAN "Status       : Sudah Diambil"
+            ENDIF
+
+            IF data[i].statusPembayaran = 1 THEN
+                TAMPILKAN "Pembayaran   : Lunas"
+            ELSE
+                TAMPILKAN "Pembayaran   : Belum Lunas"
+            ENDIF
+
+            TAMPILKAN "================================"
+            TAMPILKAN "Terima kasih telah menggunakan"
+            TAMPILKAN "layanan Laundry Arga!"
+            TAMPILKAN "================================"
+
+            BREAK
+
+        ENDIF
+
+    ENDFOR
+
+    IF ditemukan = FALSE THEN
+        TAMPILKAN "Transaksi tidak ditemukan!"
+    ENDIF
+
+END PROCEDURE

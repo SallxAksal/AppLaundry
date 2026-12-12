@@ -1,18 +1,23 @@
 FUNCTION ServiceRate(service) -> integer
 
+DEKLARASI
+    rate : integer
+
 BEGIN
     SWITCH service OF
+
         CASE 1:
-            rate ← 5000
+            rate <- 5000
 
         CASE 2:
-            rate ← 7000
+            rate <- 7000
 
         CASE 3:
-            rate ← 10000
+            rate <- 10000
 
         DEFAULT:
-            rate ← 0
+            rate <- 0
+
     END SWITCH
 
     RETURN rate

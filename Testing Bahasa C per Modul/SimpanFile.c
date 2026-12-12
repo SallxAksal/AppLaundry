@@ -5,53 +5,68 @@
 
 struct Transaksi {
     char id[10];
-    char nama[50];
+    char nama[100];
     char telepon[20];
     int layanan;
     float berat;
     float totalBiaya;
+    int status;
+    int statusPembayaran;
 };
 
-// Data sementara untuk pengujian
+// Data dummy untuk pengujian
 struct Transaksi data[MAX] = {
-    {"TR001", "Abyan Muhammad Dhiya", "087723313665", 1, 3.5, 17500},
-    {"TR002", "Akzal Triansyah Damusti", "081223575977", 2, 4.0, 28000},
-    {"TR003", "Arga Aditia Ramdani", "081210910505", 3, 5.10, 42000}
+    {"L001", "Abyan Muhammad Dhiya", "087723313665", 1, 3.5, 17500, 1, 0},
+    {"L002", "Akzal Triansyah Damusti", "081223575977", 2, 4.0, 28000, 2, 1},
+    {"L003", "Arga Aditia Ramdani", "081210910505", 3, 5.10, 45900, 3, 0}
 };
 
 int jumlahTransaksi = 3;
 
-void SimpanFile() {
+// Fungsi SimpanFile
+void SimpanFile(void) {
     FILE *file;
+    int i;
 
     file = fopen("data_laundry.txt", "w");
 
     if (file == NULL) {
-        printf("Gagal menyimpan data!\n");
+        printf("Gagal membuka file penyimpanan!\n");
         return;
     }
 
     printf("\n=== PROSES PENYIMPANAN DATA ===\n");
 
-    for (int i = 0; i < jumlahTransaksi; i++) {
-        fprintf(file, "%s|%s|%s|%d|%.2f|%.2f\n",
+    for (i = 0; i < jumlahTransaksi; i++) {
+
+        if (fprintf(file, "%s|%s|%s|%d|%.2f|%.2f|%d|%d\n",
             data[i].id,
             data[i].nama,
             data[i].telepon,
             data[i].layanan,
             data[i].berat,
-            data[i].totalBiaya
-        );
+            data[i].totalBiaya,
+            data[i].status,
+            data[i].statusPembayaran) < 0) {
+
+            printf("Gagal menyimpan data %s!\n", data[i].id);
+            fclose(file);
+            return;
+        }
 
         printf("Data %s berhasil disimpan.\n", data[i].id);
     }
 
-    fclose(file);
+    if (fclose(file) != 0) {
+        printf("Gagal menyelesaikan penyimpanan!\n");
+        return;
+    }
 
     printf("\nData berhasil disimpan ke data_laundry.txt\n");
 }
 
-int main() {
+// Program pengujian mandiri
+int main(void) {
     SimpanFile();
     return 0;
 }
